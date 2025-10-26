@@ -1,3 +1,4 @@
+from random import randint
 v={"2":2, "3":3, "4":4, "5":5, "6":6, "7":7, "8":8, "9":9, "10":10, "J":11, "Q":12, "K":13, "A":14}
 
 def create_card(rank:str, suite:str) -> dict:
@@ -22,3 +23,16 @@ def create_deck() -> list[dict]:
             all_card.append(create_card(j,i))
     return all_card
 # print(create_deck())
+
+def shuffle(deck: list[dict]) -> list[dict]:
+    for i in range(1000):
+        while(True):
+            index_1 = randint(0, len(deck))
+            index_2 = randint(0, len(deck))
+            if(index_1 != index_2):
+                break
+        tmp_card = deck[index_1]
+        deck[index_1] = deck[index_2]
+        deck[index_2] = tmp_card
+        return deck
+# print(shuffle(create_deck()))
